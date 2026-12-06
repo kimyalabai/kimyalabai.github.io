@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf Kimya · Sanal Laboratuvar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="badge-grade">10. Sınıf Kimya Müfredatı</span>
+      <h1 class="site-title">Sanal Kimya Laboratuvarı</h1>
+      <p class="site-subtitle">
+        Kimyasal tepkimeler, gaz yasaları, çözeltiler ve asit-baz dengesi konularını etkileşimli deney düzenekleriyle keşfedin.
+      </p>
+      <div class="header-stats">
+        <span>Toplam Modül: <strong id="stat-total">5</strong></span>
+        <span>Aktif Simülasyon: <strong id="stat-active">5</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar" aria-label="Deney filtreleme ve arama">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Deney adı, konu veya dosya ara..."
+          aria-label="Deney ara"
+        />
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Ünite filtresi">
+        <button type="button" class="filter-btn active" data-unit="all">Tümü (5)</button>
+        <button type="button" class="filter-btn" data-unit="unit-1">Tepkimeler ve Mol</button>
+        <button type="button" class="filter-btn" data-unit="unit-2">Gazlar</button>
+        <button type="button" class="filter-btn" data-unit="unit-3">Çözeltiler</button>
+        <button type="button" class="filter-btn" data-unit="unit-4">Asitler ve Bazlar</button>
+      </div>
+    </section>
+
+    <section class="experiments-grid" id="experimentsGrid" aria-live="polite"></section>
+
+    <div class="empty-state" id="emptyState" hidden>
+      Aradığınız kriterlere uygun deney modülü bulunamadı.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    10. Sınıf Kimya · Etkileşimli Sanal Laboratuvar Portalı
+  </footer>
+
+  <script>
+    const experiments = [
+      {
+        id: 1,
+        title: "Çökelme Tepkimesi: Ba(NO₃)₂ + Na₂SO₄",
+        description: "Ba(NO₃)₂(aq) ve Na₂SO₄(aq) çözeltilerini ayrı kaplarda inceleyip karıştırarak beyaz BaSO₄(s) çökeltisini ve çözeltide kalan NaNO₃(aq) varlığını gözlemleyin.",
+        unit: "unit-1",
+        unitLabel: "Tepkimeler ve Mol",
+        file: "e2.html"
+      }
+      ,
+      {
+        id: 2,
+        title: "Çökelme Tepkimesi ve Bulgular: Ba(NO₃)₂ + Na₂SO₄",
+        description: "Baryum nitrat ve sodyum sülfat çözeltilerinin karıştırılmasıyla oluşan çökelmeyi, seyirci iyonları (Na⁺, NO₃⁻) ve açık uçlu bulgu sorularını inceleyin.",
+        unit: "unit-1",
+        unitLabel: "Tepkimeler ve Mol",
+        file: "e3.html"
+      }
+      ,
+      {
+        id: 3,
+        title: "Magnezyum Şerit Yanması",
+        description: "Magnezyum şeridinin parlak ışıkla yanarak MgO oluşturmasını, suyla Mg(OH)₂ vermesini ve fenolftalein ile pembe renk değişimini adım adım gözlemleyin.",
+        unit: "unit-1",
+        unitLabel: "Tepkimeler ve Mol",
+        file: "e4.html"
+      }
+      ,
+      {
+        id: 4,
+        title: "Gaz Yasalarından İdeal Gaz Denklemine (PV = nRT)",
+        description: "Sabit sıcaklıkta Boyle (P–V), sabit basınçta Charles (V–T) ve sabit T, P'de Avogadro (V–n) yasalarını test edip PV = nRT denklemiyle basınç hesaplayın.",
+        unit: "unit-2",
+        unitLabel: "Gazlar",
+        file: "e5.html"
+      }
+      ,
+      {
+        id: 5,
+        title: "Çözelti Hazırlama ve Mol Hesaplamaları",
+        description: "NaCl, CaCl₂, NaHCO₃ ve şeker çözeltileri için m = n × MA kütlesini hesaplayın; tartım, çözündürme, balon jojede hacim tamamlama ve homojenleştirme adımlarını uygulayın.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e6.html"
+      }
+      ,
+      {
+        id: 6,
+        title: "Benzer Benzeri Çözer İlkesi: Çözünme ve Tanecikler Arası Zayıf Etkileşimler",
+        description: "Çözücü ve madde seç, deney tüpünü karıştır ve tanecikler arasındaki etkileşimleri keşfet.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e7.html"
+      }
+      ,
+      {
+        id: 7,
+        title: "Sudaki pH Değişiminin Ekosisteme Etkileri: Asit Yağmuru",
+        description: "Üç farklı pH değerindeki suyun yumurta kabuğuna etkisini gözlemle; asit yağmurunun çevre ve tarihi yapılarla ilişkisini keşfet..",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e8.html"
+      }
+      ,
+      {
+        id: 8,
+        title: "Kimyasal Değişim: Farklı Tepkimeler ve Gözlemler",
+        description: "Üç tepkimeyi ayrı ayrı başlat; gaz çıkışı, ısı değişimi ve çökelme gibi kimyasal değişim kanıtlarını karşılaştır.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e9.html"
+      }
+      ,
+      {
+        id: 9,
+        title: "Kimyasal Değişim: Farklı Tepkimeler ve Gözlemler",
+        description: "Sodyum klorür çözeltisine gümüş nitrat ekle; beyaz çökeltiyi gözlemle ve iyonların ne yaptığını tanecik düzeyinde incele.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e10.html"
+      }
+      ,
+       {
+        id: 10,
+        title: "İndirgenme - Yükseltgenme (Redoks) Tepkimesi ve Tanecik Düzeyi",
+        description: "Alüminyum ile HCl arasındaki tepkimeyi gözlemle; hidrojen gazının oluşumunu ve elektron alışverişini tanecik düzeyinde incele.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e11.html"
+      }
+      ,
+        {
+        id: 11,
+        title: "Mutfakta Asit-Baz Tepkimesi ve Kireç Giderme",
+        description: "Sirkenin çaydanlıktaki kireçle tepkimesini gözlemle, tanecikleri incele ve kendi deney raporunu oluştur.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e12.html"
+      }
+      ,
+           {
+        id: 12,
+        title: "Asit Baz Tepkimesi: Nötralleşme ve Tanecik Düzeyi",
+        description: "KOH ekle, pH ve fenolftalein rengini izle; ardından değişimi iyonlar düzeyinde incele.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e13.html"
+      }
+      ,
+      {
+        id: 13,
+        title: "Asit Baz Tepkimesi",
+        description: "HCl ve NaOH çözeltilerini hazırla; turnusol kâğıtlarıyla asit ve bazı gözlemle. Çözeltileri karıştırarak nötrleşmeyi ve sıcaklık artışını keşfet.",
+        unit: "unit-3",
+        unitLabel: "Çözeltiler",
+        file: "e1.html"
+      }
+
+
+    ];
+
+    const grid = document.getElementById("experimentsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+    let activeUnit = "all";
+    let searchQuery = "";
+
+    function normalizeTr(text) {
+      return String(text || "").toLocaleLowerCase("tr-TR");
+    }
+
+    function updateStats() {
+      const total = experiments.length;
+      document.getElementById("stat-total").textContent = String(total);
+      document.getElementById("stat-active").textContent = String(total);
+
+      const allBtn = filterButtons.find((btn) => btn.dataset.unit === "all");
+      if (allBtn) {
+        allBtn.textContent = `Tümü (${total})`;
+      }
+    }
+
+    function createCard(exp) {
+      const card = document.createElement("a");
+      card.href = exp.file;
+      card.className = "exp-card";
+
+      const top = document.createElement("div");
+
+      const cardTop = document.createElement("div");
+      cardTop.className = "card-top";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "exp-number";
+      numSpan.textContent = `Deney #${String(exp.id).padStart(2, "0")}`;
+
+      const unitSpan = document.createElement("span");
+      unitSpan.className = `unit-tag ${exp.unit}`;
+      unitSpan.textContent = exp.unitLabel;
+
+      cardTop.append(numSpan, unitSpan);
+
+      const titleEl = document.createElement("h2");
+      titleEl.className = "card-title";
+      titleEl.textContent = exp.title;
+
+      const descEl = document.createElement("p");
+      descEl.className = "card-desc";
+      descEl.textContent = exp.description;
+
+      top.append(cardTop, titleEl, descEl);
+
+      const footer = document.createElement("div");
+      footer.className = "card-footer";
+
+      const fileSpan = document.createElement("span");
+      fileSpan.className = "file-badge";
+      fileSpan.textContent = exp.file;
+
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "status-badge";
+      statusSpan.textContent = "Deneye Başla →";
+
+      footer.append(fileSpan, statusSpan);
+      card.append(top, footer);
+      return card;
+    }
+
+    function renderCards() {
+      const q = normalizeTr(searchQuery).trim();
+
+      const filtered = experiments.filter((exp) => {
+        const matchesUnit = activeUnit === "all" || exp.unit === activeUnit;
+        const matchesQuery =
+          !q ||
+          normalizeTr(exp.title).includes(q) ||
+          normalizeTr(exp.description).includes(q) ||
+          normalizeTr(exp.file).includes(q) ||
+          normalizeTr(exp.unitLabel).includes(q);
+        return matchesUnit && matchesQuery;
+      });
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach((exp) => fragment.appendChild(createCard(exp)));
+      grid.replaceChildren(fragment);
+
+      const isEmpty = filtered.length === 0;
+      emptyState.hidden = !isEmpty;
+      emptyState.classList.toggle("visible", isEmpty);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeUnit = btn.dataset.unit;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    updateStats();
+    renderCards();
+  </script>
+</body>
+</html>

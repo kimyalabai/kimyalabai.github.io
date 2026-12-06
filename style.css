@@ -1,0 +1,703 @@
+
+/* 10. Sınıf Kimya · Sanal Laboratuvar
+   Modern Academic · Elegant Serif Design
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0f2f5;
+
+  --text-primary: #202b3c;
+  --text-secondary: #465468;
+  --text-muted: #718096;
+
+  --border-color: #e1e6ed;
+
+  --accent-primary: #176b87;
+  --accent-primary-hover: #10546d;
+  --accent-soft: #e7f2f6;
+
+  /* Unit colors */
+  --unit-1-bg: #e5edf9;
+  --unit-1-text: #315582;
+
+  --unit-2-bg: #e5f1e9;
+  --unit-2-text: #356a4a;
+
+  --unit-3-bg: #f7efdc;
+  --unit-3-text: #84632c;
+
+  --unit-4-bg: #eee8f5;
+  --unit-4-text: #674b83;
+
+  --shadow-sm: 0 2px 8px rgba(31, 45, 61, 0.045);
+  --shadow-md: 0 6px 18px rgba(31, 45, 61, 0.075);
+  --shadow-lg: 0 12px 28px rgba(31, 45, 61, 0.11);
+
+  --radius-md: 10px;
+  --radius-lg: 15px;
+}
+
+/* Global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, #17283b 0%, #233d53 100%);
+  color: #ffffff;
+  padding: 3.2rem 1.5rem 2.8rem;
+  border-bottom: 4px solid var(--accent-primary);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.badge-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  background: rgba(125, 211, 252, 0.12);
+  color: #b9e6f5;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.site-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.site-subtitle {
+  color: #d3dce5;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  max-width: 700px;
+}
+
+.header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  color: #b7c5d3;
+}
+
+.header-stats span strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Main Content */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 4.5rem;
+}
+
+/* Search and Filters */
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 2.5rem;
+  background: var(--bg-surface);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 860px) {
+  .controls-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 2.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: #fbfcfd;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #8995a5;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px rgba(23, 107, 135, 0.12);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: var(--accent-soft);
+  border-color: #b8d5e1;
+  color: var(--accent-primary);
+}
+
+.filter-btn.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Experiment Grid */
+.experiments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.5rem;
+}
+
+.exp-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease,
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+  position: relative;
+}
+
+.exp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: #9abecb;
+}
+
+.exp-card:focus-visible {
+  outline: 3px solid rgba(23, 107, 135, 0.35);
+  outline-offset: 3px;
+}
+
+.exp-card.is-placeholder {
+  border-style: dashed;
+  background: #fcfcfd;
+}
+
+/* Card Top */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.exp-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+}
+
+.unit-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.unit-1 {
+  background: var(--unit-1-bg);
+  color: var(--unit-1-text);
+}
+
+.unit-2 {
+  background: var(--unit-2-bg);
+  color: var(--unit-2-text);
+}
+
+.unit-3 {
+  background: var(--unit-3-bg);
+  color: var(--unit-3-text);
+}
+
+.unit-4 {
+  background: var(--unit-4-bg);
+  color: var(--unit-4-text);
+}
+
+/* Card Typography */
+.card-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.exp-card:hover .card-title {
+  color: var(--accent-primary);
+}
+
+.card-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+/* Card Footer */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.file-badge {
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 0.25rem 0.6rem;
+  border-radius: 5px;
+  font-size: 0.85rem;
+}
+
+.status-badge {
+  font-weight: 600;
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.is-placeholder .status-badge {
+  color: var(--text-muted);
+}
+
+/* Empty Search Result */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  display: none;
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  background: var(--bg-surface);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  .site-header {
+    padding: 2.3rem 1.2rem;
+  }
+
+  .site-title {
+    font-size: 1.9rem;
+  }
+
+  .container {
+    padding: 1.75rem 1rem 3rem;
+  }
+
+  .controls-bar {
+    padding: 1.1rem;
+  }
+
+  .experiments-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .exp-card {
+    padding: 1.35rem;
+  }
+
+  .card-title {
+    font-size: 1.12rem;
+  }
+
+  .header-stats {
+    gap: 0.8rem 1.2rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================
+   CHEMISTRY HERO BANNER
+   ===================================== */
+
+.site-header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(14, 165, 233, 0.19),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 65% 100%,
+      rgba(45, 212, 191, 0.10),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #13283d 0%, #1d3b53 55%, #153449 100%);
+  border-bottom: 4px solid #38a6c8;
+}
+
+/* Decorative chemistry symbols */
+.site-header::before {
+  content: "⚛     ⚗     🧪     ◉     H₂O     CO₂";
+  position: absolute;
+  z-index: -1;
+  right: -15px;
+  top: 18px;
+  width: 47%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(186, 230, 253, 0.13);
+  font-family: 'Source Serif 4', serif;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  letter-spacing: 0.15em;
+  line-height: 2.5;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+/* Molecular network decoration */
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  right: 8%;
+  top: -100px;
+  border: 1px solid rgba(125, 211, 252, 0.15);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(125, 211, 252, 0.035),
+    0 0 0 75px rgba(125, 211, 252, 0.025),
+    inset 0 0 40px rgba(125, 211, 252, 0.07);
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.site-title {
+  font-family: 'Lora', Georgia, serif;
+  color: #ffffff;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+}
+
+.site-subtitle {
+  color: #d0e2ec;
+  max-width: 650px;
+}
+
+/* Grade badge */
+.badge-grade {
+  background: rgba(56, 189, 248, 0.13);
+  color: #a5e5fb;
+  border-color: rgba(125, 211, 252, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* Statistics */
+.header-stats {
+  color: #b5cad9;
+}
+
+.header-stats span strong {
+  color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .site-header::before {
+    right: -100px;
+    width: 80%;
+    opacity: 0.65;
+    font-size: 1.8rem;
+  }
+
+  .site-header::after {
+    right: -180px;
+    opacity: 0.5;
+  }
+}
+
+
+/* =====================================
+   LIGHT CHEMISTRY HERO BANNER
+   ===================================== */
+
+.site-header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(103, 190, 210, 0.20),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 65% 100%,
+      rgba(167, 221, 221, 0.25),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #f0f8fb 0%,
+      #e5f2f7 55%,
+      #edf8f8 100%
+    );
+  color: #23465b;
+  border-bottom: 3px solid #8ac5d3;
+  padding: 3.2rem 1.5rem 2.8rem;
+}
+
+/* Chemistry symbols */
+.site-header::before {
+  content: "⚛   ⚗   🧪   H₂O   CO₂";
+  position: absolute;
+  z-index: -1;
+  right: 2%;
+  top: 25%;
+  color: rgba(49, 130, 153, 0.12);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.12em;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+/* Molecular rings */
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  right: 8%;
+  top: -100px;
+  border: 2px solid rgba(75, 155, 180, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(75, 155, 180, 0.045),
+    0 0 0 75px rgba(75, 155, 180, 0.035);
+  pointer-events: none;
+}
+
+/* Header typography */
+.site-title {
+  color: #19465d;
+  text-shadow: none;
+}
+
+.site-subtitle {
+  color: #526e7d;
+}
+
+/* Grade badge */
+.badge-grade {
+  background: #d8edf3;
+  color: #28657b;
+  border: 1px solid #b9dce6;
+}
+
+/* Header statistics */
+.header-stats {
+  color: #637f8d;
+}
+
+.header-stats span strong {
+  color: #24546a;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 2.3rem 1.2rem;
+  }
+
+  .site-header::before {
+    right: -80px;
+    opacity: 0.7;
+  }
+
+  .site-header::after {
+    right: -180px;
+  }
+}
+
+
+/* Kimya temalı açık renkli banner */
+.site-header {
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+    padding: 48px 40px;
+
+    background-color: #edf7fa;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(237, 247, 250, 0.99) 0%,
+            rgba(237, 247, 250, 0.95) 38%,
+            rgba(237, 247, 250, 0.55) 72%,
+            rgba(237, 247, 250, 0.20) 100%
+        ),
+        url("https://images.unsplash.com/photo-1628863353691-0071c8c1874c?auto=format&fit=crop&fm=jpg&q=80&w=2000");
+
+    background-size: cover;
+    background-position: center 48%;
+    background-repeat: no-repeat;
+    color: #183d50;
+}
+
+.site-header .header-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.site-header .site-title {
+    color: #173b50;
+}
+
+.site-header .site-subtitle {
+    color: #426477;
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        min-height: 230px;
+        padding: 32px 20px;
+        background-position: 65% center;
+    }
+}

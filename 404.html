@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Sayfa Bulunamadı</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #f2f8fa;
+            color: #243d4d;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            padding: 50px 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(30, 70, 90, 0.08);
+        }
+
+        .symbol {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 100px;
+            color: #287e91;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #718493;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        a {
+            display: inline-block;
+            background: #176b87;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        a:hover {
+            background: #10546d;
+        }
+
+        .formula {
+            margin-top: 30px;
+            color: #9bbbc5;
+            font-size: 15px;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .error-container {
+                padding: 40px 22px;
+            }
+
+            h1 {
+                font-size: 78px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="error-container">
+        <div class="symbol">⚗ 🧪</div>
+
+        <h1>404</h1>
+
+        <h2>Sayfa Bulunamadı!</h2>
+
+        <p>
+            Görünüşe göre bu deneyin yolu kaybolmuş!
+            Aradığınız sayfa mevcut değil veya taşınmış olabilir.
+        </p>
+
+        <a href="index.html">← Ana Sayfaya Dön</a>
+
+        <div class="formula">
+            H₂O · CO₂ · NaCl · ⚛
+        </div>
+    </main>
+
+</body>
+</html>
